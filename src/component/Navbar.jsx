@@ -1,69 +1,110 @@
-import React, { useState } from 'react'
-import { FaSearch } from "react-icons/fa";
-import { ToastContainer, toast } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
+import React, { useContext, useState } from "react";
+import { FaSearch, FaBars, FaTimes } from "react-icons/fa";
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+import { BiSolidCartAdd } from "react-icons/bi";
+import { Context } from "../context_Api/Context_item";
+import { useNavigate } from "react-router-dom";
 
+function Navbar({ getvalue }) {
+  const navigate = useNavigate();
+  const [input, setInput] = useState("");
+  const { store } = useContext(Context);
+  const [menuOpen, setMenuOpen] = useState(false);
 
-function Navbar({getvalue}) {
-    const [input,setinput]=useState('')
-   
-
-    function handle(){
-        // console.log("input",input);
-        if(input==''||input==null||input==undefined){
-            toast.warning("Please Enter Any catageory name")
-            // alert("Please Enter Any catageory name")
-        }
-        else{
-        getvalue(input)
-        setinput('')
-        }
-        
+  const handleSearch = () => {
+    if (!input.trim()) {
+      toast.warning("Please Enter Any Category Name");
+    } else {
+      getvalue(input);
+      setInput("");
     }
+  };
 
-   
-
-
-
+  const handleKeyDown = (event) => {
+    if (event.key === "Enter") {
+      handleSearch();
+    }
+  };
 
   return (
-    <div className='w-full h-[67px] bg-[white] flex items-center justify-between  fixed z-50' id='nav1'>
-        <img className='rounded-full ml-5' src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSUT1kDsZ4mIZQm50b2ut6DHRNNbrrvH9ssWA&s" alt="" width={40}  id='logo'/>
-        
+    <div className="w-full h-[67px] bg-white flex items-center justify-between fixed z-50 px-5 shadow-md " id="nav1">
+      {/* Logo */}
+      <img
+        className="rounded-full w-9 h-9"
+        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSUT1kDsZ4mIZQm50b2ut6DHRNNbrrvH9ssWA&s"
+        alt="Logo" id="logo"
+      />
 
-        {/* tost container */}
-        <ToastContainer position='top-right'/>
-        {/*  */}
-        <div className='laptop:flex list-none laptop: justify-between laptop: gap-16 tablet:flex tablet:gap-10 desktop:flex desktop:justify-between desktop:gap-14  hidden custom-lg:flex  ' id='list'>
-            <li className='text-xl font-semibold cursor-pointer'onClick={()=>{
-               
-                getvalue('nature')
-            }}>Nature</li>
-            <li className='text-xl font-semibold cursor-pointer' onClick={()=>{
-                
-                getvalue('animation')
-            }}>Animation</li>
-            <li className='text-xl font-semibold cursor-pointer' onClick={()=>{
-                
-                getvalue('abstract')
-            }}>Abstract</li>
-            <li className='text-xl font-semibold cursor-pointer' onClick={()=>{
-                
-                getvalue('sci-fi')
-            }}>Sci-fi</li>
-             <li className='text-xl font-semibold cursor-pointer' onClick={()=>{
-                
-                getvalue('Space')
-            }}>Space</li>
+      {/* Toast Container */}
+      <ToastContainer position="top-right" />
+
+      {/* Desktop Menu */}
+      <div className="hidden tablet:flex list-none gap-10">
+        {["Nature", "Animation", "Abstract", "Sci-fi", "Space"].map((category) => (
+          <li
+            key={category}
+            className="text-xl font-semibold cursor-pointer hover:text-gray-500 transition"
+            onClick={() => getvalue(category.toLowerCase())}
+          >
+            {category}
+          </li>
+        ))}
+      </div>
+
+      {/* Search Bar */}
+      <div className="flex items-center bg-gray-200 rounded-md px-3">
+        <input
+          className="p-1 bg-transparent focus:outline-none placeholder-black"
+          type="text"
+          placeholder="Enter Category Name"
+          onChange={(e) => setInput(e.target.value)}
+          value={input}
+          onKeyDown={handleKeyDown}
+        />
+        <button className="p-2 text-white bg-black rounded-md" onClick={handleSearch}>
+          <FaSearch />
+        </button>
+      </div>
+
+      {/* Cart Button */}
+      <div className="relative">
+        <button onClick={() => navigate("/card")} className="text-3xl">
+          <BiSolidCartAdd />
+        </button>
+        {store.length > 0 && (
+          <div className="absolute bottom-5 left-6 h-5 w-5 flex items-center justify-center bg-red-500 text-white text-xs rounded-full">
+            {store.length}
+          </div>
+        )}
+      </div>
+
+      {/* Hamburger Menu for Mobile */}
+      <div className="tablet:hidden">
+        <button onClick={() => setMenuOpen(!menuOpen)} className="text-3xl">
+          {menuOpen ? <FaTimes /> : <FaBars />}
+        </button>
+      </div>
+
+      {/* Mobile Dropdown Menu */}
+      {menuOpen && (
+        <div className="absolute top-[67px] left-0 w-full bg-white shadow-md flex flex-col items-center py-5 tablet:hidden">
+          {["Nature", "Animation", "Abstract", "Sci-fi", "Space"].map((category) => (
+            <li
+              key={category}
+              className="text-lg font-semibold cursor-pointer py-2 hover:text-gray-500 transition"
+              onClick={() => {
+                getvalue(category.toLowerCase());
+                setMenuOpen(false);
+              }}
+            >
+              {category}
+            </li>
+          ))}
         </div>
-        <div className='flex' id='nav'>
-            <input className='p-1  min-w-max pr-24 rounded-sm border-none bg-[#d6cbcb] placeholder:text-black '  type="text" placeholder='Enter Catageory name ' onChange={(e)=>setinput(e.target.value) 
-            } value={input}/>
-            <button className='mr-16 p-2 bg-[#070102] rounded-sm  text-white' onClick={handle}><FaSearch /></button>
-        </div>
-      
+      )}
     </div>
-  )
+  );
 }
 
-export default Navbar
+export default Navbar;

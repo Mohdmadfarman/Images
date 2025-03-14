@@ -1,54 +1,67 @@
-import React from "react";
+import React, { useContext } from "react";
 import { FaArrowDown } from "react-icons/fa";
 import { FcLike } from "react-icons/fc";
 import { motion } from "framer-motion";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { Context } from "../context_Api/Context_item";
 
-function Main({ data, shimmer }) {
+function Main({ data }) {
+  const { add } = useContext(Context);
+
   const boxVariants = {
     hidden: { opacity: 0, x: 100 },
     visible: { opacity: 1, x: 10 },
   };
+
   const notify = () => {
-    toast.success("Liked ..  ❤️");
+    toast.success("Liked ❤️");
   };
 
   return (
-    <div className="w-full h-max bg-[#908a8ae0] flex flex-wrap justify-around gap-7 pb-16">
+    <div className="w-full h-max bg-[#908a8ae0] py-8 px-4 grid grid-cols-1 tablet:grid-cols-2 custom-lg:grid-cols-3 desktop:grid-cols-4 gap-7">
       <ToastContainer position="top-right" />
-      {data.map((i, index) => {
-        return (
-          <div key={index} className="mt-4" id="box">
-            <motion.div
-              variants={boxVariants}
-              initial="hidden"
-              animate="visible"
-              transition={{ duration: 0.7 }}
-              key={index}
-              className="h-[300px] mt-5 mb-7 relative"
-              id="box"
-            >
-              <h1 className="absolute right-3 top-2 text-2xl" onClick={notify} id="like">
-                <FcLike />
-              </h1>
-              <img className="rounded-md" src={i.src.medium} alt="" id="img1"/>
-              <button id="btn2">Download</button>
-              <button className="text-white absolute right-5 bottom-0  bg-[#2d542d] p-3 pl-3 pr-3 rounded-md flex " id="btn">
-                <span className="mt-[5px] mr-[10px]">
-                  <FaArrowDown />
-                </span>
-                <a href={i.url} target="_blank" rel="noopener noreferrer">
-                  Download
-                </a>
-              </button>
-            </motion.div>
-            
-          </div>
-          
-        );
-      })}
       
+      {data.map((i, index) => (
+        <motion.div
+          key={index}
+          variants={boxVariants}
+          initial="hidden"
+          animate="visible"
+          transition={{ duration: 0.7 }}
+          className="relative bg-[#ae9292] rounded-lg shadow-lg p-2 max-w-xs mx-auto"
+        >
+          {/* Like Button */}
+          <h1 className="absolute right-3 top-2 text-2xl cursor-pointer" onClick={notify}>
+            <FcLike />
+          </h1>
+
+          {/* Image */}
+          <img className="rounded-md w-full  object-cover" src={i.src.medium} alt="Preview" />
+
+          {/* Buttons Container */}
+          <div className="flex flex-col tablet:flex-row justify-between items-center mt-4 gap-y-4">
+            {/* Add to Cart */}
+            <button
+              onClick={() => add(i)}
+              className="text-black bg-[#ea7fed] px-4 py-1 rounded-md text-sm tablet:text-base laptop:text-lg font-semibold shadow-md transition hover:bg-[#d065c0]"
+            >
+              Add to Cart
+            </button>
+
+            {/* Download Button */}
+            <a
+              href={i.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center bg-[#2d542d] text-white px-2 ml-2 py-1 rounded-md text-sm tablet:text-base laptop:text-lg shadow-md transition hover:bg-[#1d3a1d]"
+            >
+              <FaArrowDown className="mr-2" />
+              Download
+            </a>
+          </div>
+        </motion.div>
+      ))}
     </div>
   );
 }

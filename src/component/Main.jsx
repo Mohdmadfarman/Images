@@ -29,7 +29,7 @@ function Main({ data }) {
           initial="hidden"
           animate="visible"
           transition={{ duration: 0.7 }}
-          className="relative bg-[#ae9292] rounded-lg shadow-lg p-2 max-w-xs mx-auto"
+          className="relative bg-[#46434375] rounded-lg shadow-lg p-2 max-w-xs mx-auto hover:rounded-none duration-300"
         >
           {/* Like Button */}
           <h1 className="absolute right-3 top-2 text-2xl cursor-pointer" onClick={notify}>
@@ -37,7 +37,7 @@ function Main({ data }) {
           </h1>
 
           {/* Image */}
-          <img className="rounded-md w-full  object-cover" src={i.src.medium} alt="Preview" />
+          <img className="rounded-md w-full  object-cover hover:rounded-none duration-200" src={i.src.medium} alt="Preview" />
 
           {/* Buttons Container */}
           <div className="flex flex-col tablet:flex-row justify-between items-center mt-4 gap-y-4">

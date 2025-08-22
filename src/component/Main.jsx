@@ -19,7 +19,7 @@ function Main({ data }) {
   };
 
   return (
-    <div className="w-full h-max bg-[#908a8ae0] py-8 px-4 grid grid-cols-1 tablet:grid-cols-2 custom-lg:grid-cols-3 desktop:grid-cols-4 gap-7">
+<div className="flex flex-wrap justify-center gap-7 items-center">
       <ToastContainer position="top-right" />
       
       {data.map((i, index) => (
@@ -32,19 +32,19 @@ function Main({ data }) {
           className="relative bg-[#46434375] rounded-lg shadow-lg p-2 max-w-xs mx-auto hover:rounded-none duration-300"
         >
           {/* Like Button */}
-          <h1 className="absolute right-3 top-2 text-2xl cursor-pointer" onClick={notify}>
+          <h1 id="like" className="absolute right-3 top-2 text-2xl cursor-pointer" onClick={notify}>
             <FcLike />
           </h1>
 
           {/* Image */}
-          <img className="rounded-md w-full  object-cover hover:rounded-none duration-200" src={i.src.medium} alt="Preview" />
+          <img id="img" className="rounded-md w-full  object-cover hover:rounded-none duration-200" src={i.src.medium} alt="Preview" />
 
           {/* Buttons Container */}
           <div className="flex flex-col tablet:flex-row justify-between items-center mt-4 gap-y-4">
             {/* Add to Cart */}
             <button
               onClick={() => add(i)}
-              className="text-black bg-[#ea7fed] px-4 py-1 rounded-md text-sm tablet:text-base laptop:text-lg font-semibold shadow-md transition hover:bg-[#d065c0]"
+              className="text-black bg-[#ea7fed] px-4 py-1 rounded-md text-sm tablet:text-base  font-semibold shadow-md transition hover:bg-[#d065c0]"
             >
               Add to Cart
             </button>

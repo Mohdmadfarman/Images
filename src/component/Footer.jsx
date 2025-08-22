@@ -13,7 +13,7 @@ function Footer() {
   return (
     <div className='flex items-center w-full h-[300px] mt-9  justify-around ' id='footer'>
         <div className='w-[300px] flex flex-col'>
-            <h1 className='text-xl font-semibold'>Free photos and videos shared by talented creators.</h1>
+            <h1 id='hd' className='text-xl font-semibold'>Free photos and videos shared by talented creators.</h1>
             <h2 className='mt-2 text-xl font-normal'>Download one of our apps.</h2>
             <div className='flex gap-3 mt-4'>
                 <button className='bg-[white] p-2 rounded-md flex items-center gap-2'><BsAndroid2 />Android</button>

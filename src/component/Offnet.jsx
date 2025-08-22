@@ -8,8 +8,8 @@ function Offnet() {
     <div>
         <Navbar/>
          <div className='flex flex-col items-center'>
-         <p className='pt-20 text-center font-Poppins text-2xl font-semibold'>No Internet Connection.. Please Connect the Internet</p>
-         <img className='text-center' src={NOnet} alt="" width={300} />
+         <p id='para' className='pt-20 text-center font-Poppins text-2xl font-semibold'>No Internet Connection.. Please Connect the Internet</p>
+         <img id='no' className='text-center' src={NOnet} alt="" width={300} />
          </div>
         <Footer/>
       

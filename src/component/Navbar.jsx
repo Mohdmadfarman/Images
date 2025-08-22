@@ -53,8 +53,8 @@ function Navbar({ getvalue }) {
       </div>
 
       {/* Search Bar */}
-      <div className="flex items-center bg-gray-200 rounded-md px-3">
-        <input
+      <div  className="flex items-center bg-gray-200 rounded-md px-3">
+        <input id="nav"
           className="p-1 bg-transparent focus:outline-none placeholder-black"
           type="text"
           placeholder="Enter Category Name"

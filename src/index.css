@@ -188,3 +188,42 @@ input{
 li{
   list-style: none;
 }
+
+#img:hover{
+  transform: scale(1.03);
+  transition: all 0.5s ease-in-out;
+
+}
+#img{
+  z-index: 2;
+}
+#like{
+  z-index: 3;
+}
+
+@media (max-width:400px) {
+  #no{
+    width: 150px;
+  }
+  #para{
+    font-size: medium;
+  }
+   #hd{
+    font-size: medium;
+  }
+  #img{
+  width: 140px;
+}
+h1,h2,h3{
+  font-size: small !important;
+}
+ 
+
+}
+@media (max-width:320px) {
+ 
+  #nav{
+    margin-right: -30px;
+  }
+}
+

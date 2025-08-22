@@ -6,4 +6,7 @@ export default defineConfig({
   base:'/Images/',
 
   plugins: [react()],
+   optimizeDeps: {
+    include: ['isomorphic-fetch']   // ✅ force pre-bundling so require() is removed
+  }
 })
